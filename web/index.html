@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f1">
+<title>荔园晴日 · 深圳大学粤海校区漫游</title>
+<meta name="description" content="在 95 秒的晴天里逛一圈深圳大学粤海校区。从立德门到文山湖、紫薇斋和田径场，点选地图可切换镜头。">
+<meta property="og:title" content="荔园晴日 · 深圳大学粤海校区漫游">
+<meta property="og:description" content="跟着普通话导览，去湖边看黑天鹅、到紫薇斋取快递，再沿着跑道吹吹风。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://liyuan-yuehai.amusingdance64.chatgpt.site/images/hero451.jpg">
+<meta property="og:image:width" content="1536"><meta property="og:image:height" content="864">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="images/fruit.png">
+<link rel="preload" as="image" href="images/hero451.jpg">
+<link rel="stylesheet" href="tour.css">
+<script defer src="lib/hls.min.js"></script>
+<script defer src="lib/qrcode.js"></script>
+<script defer src="sections.js"></script>
+<script defer src="player.js"></script>
+<!--author--><meta name="author" content="小红书 Lin的升级实验室"><!--/author--></head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5.2v9.6L12 22l-9-5.2V7.2zM3.5 7.5l8.5 4.9 8.5-4.9M12 22v-9.6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4a1.4 1.4 0 0 1 2.1-1.2l13.1 8a1.4 1.4 0 0 1 0 2.4l-13.1 8A1.4 1.4 0 0 1 5 20z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.7 10a8.5 8.5 0 1 1 2.1 8.2M3.7 4v6H10"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8.5a5 5 0 0 1 0 7M18.5 5.2a9.6 9.6 0 0 1 0 13.6"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l5 6m0-6-5 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="i-small" viewBox="0 0 24 24"><path d="M9 4v5H3m12-5v5h6m0 6h-6v5m-6 0v-5H3"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.7 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9.3 5 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+ <div class="brand">
+  <h1><img src="images/title.png" alt="荔园晴日" width="837" height="158"></h1>
+  <div class="name"><b>深圳大学 · 粤海校区</b><span>SHENZHEN UNIVERSITY &nbsp; / &nbsp; YUEHAI CAMPUS</span></div>
+ </div>
+ <nav aria-label="游览工具">
+  <a class="link" href="images/four-views.jpg" target="_blank" rel="noopener" aria-label="查看四景海报"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.4" cy="9" r="1.65"/><path d="m4 18 5.4-4.5 3.3 2.8 4.3-5.6 4 5.2"/></svg><span>四景海报</span></a>
+  <button type="button" class="link solid" id="share" aria-haspopup="dialog" aria-label="分享游览链接"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/><path d="m7.6 10.6 8.2-4.3m-8.2 7.1 8.2 4.2"/></svg><span>分享游览</span></button>
+ </nav>
+</header>
+<main>
+ <section class="stage" aria-label="影片与校园分镜地图">
+  <div class="cinema" id="cinema" aria-label="荔园晴日影片">
+   <div class="picture" id="picture">
+    <video controls id="movie" preload="metadata" playsinline webkit-playsinline x5-playsinline poster="images/hero451.jpg" aria-label="荔园晴日，深圳大学粤海校区三维漫游"></video>
+    <div class="buffer" role="status" hidden id="loading">正在载入镜头…</div>
+    <button hidden type="button" id="start" aria-label="开始游览"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    <div id="flash" role="status" aria-live="polite"></div>
+    <div class="offline" id="offline" hidden><span id="failnote">暂时无法载入影片，仍可点选下方分镜。</span><button type="button" id="retry">重新播放</button></div>
+   </div>
+   <div id="voiceLine" aria-live="off" hidden></div>
+   <div class="ctl" id="controls" role="group" aria-label="播放控制" hidden>
+    <input id="progress" type="range" value="0" step="0.04166666667" min="0" max="95" aria-label="播放进度">
+    <button id="togglePlay" type="button" aria-label="播放"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    <button id="mute" type="button" aria-label="静音"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+    <div class="readout"><bdi id="now">00:00</bdi><i>/</i><span id="total">01:35</span></div>
+    <button id="talk" aria-label="普通话导览" aria-checked="true" type="button" class="toggle right" role="switch">普通话导览<span class="switch"></span></button>
+    <button id="sub" aria-label="显示导览字幕" aria-pressed="false" type="button"><span>字</span></button>
+    <button id="full" aria-label="全屏" type="button"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+   </div>
+  </div>
+  <div class="atlas">
+   <figure class="map" aria-label="校园模型俯瞰图。点选地点，可从对应镜头开始播放。">
+    <img src="images/atlas.jpg" alt="从上方看校园。文山湖在左下，紫薇斋和驿站在右侧，体育馆和运动场在右上。" width="1484" height="1190">
+    <svg viewBox="0 0 1000 801.9" preserveAspectRatio="none" aria-hidden="true"><g data-mark="gate"><polyline class="shadow" points="96.00,311.94 121.83,403.17"/><polyline points="96.00,311.94 121.83,403.17"/><circle cx="121.83" cy="403.17" r="5.9"/></g><g data-mark="time"><polyline class="shadow" points="213.00,494.77 239.85,409.87"/><polyline points="213.00,494.77 239.85,409.87"/><circle cx="239.85" cy="409.87" r="5.9"/></g><g data-mark="square"><polyline class="shadow" points="446.00,543.69 360.29,473.03"/><polyline points="446.00,543.69 360.29,473.03"/><circle cx="360.29" cy="473.03" r="5.9"/></g><g data-mark="library"><polyline class="shadow" points="314.00,275.05 337.48,358.47"/><polyline points="314.00,275.05 337.48,358.47"/><circle cx="337.48" cy="358.47" r="5.9"/></g><g data-mark="lake"><polyline class="shadow" points="167.00,677.61 197.97,587.46"/><polyline points="167.00,677.61 197.97,587.46"/><circle cx="197.97" cy="587.46" r="5.9"/></g><g data-mark="bridge"><polyline class="shadow" points="744.00,727.32 609.14,701.10"/><polyline points="744.00,727.32 609.14,701.10"/><circle cx="609.14" cy="701.10" r="5.9"/></g><g data-mark="science"><polyline class="shadow" points="308.00,165.19 434.35,195.08"/><polyline points="308.00,165.19 434.35,195.08"/><circle cx="434.35" cy="195.08" r="5.9"/></g><g data-mark="dorm"><polyline class="shadow" points="552.00,291.89 695.13,290.51"/><polyline points="552.00,291.89 695.13,290.51"/><circle cx="695.13" cy="290.51" r="5.9"/></g><g data-mark="ziwei"><polyline class="shadow" points="605.00,400.15 686.19,297.45"/><polyline points="605.00,400.15 686.19,297.45"/><circle cx="686.19" cy="297.45" r="5.9"/></g><g data-mark="parcel"><polyline class="shadow" points="840.00,367.27 705.36,294.00"/><polyline points="840.00,367.27 705.36,294.00"/><circle cx="705.36" cy="294.00" r="5.9"/></g><g data-mark="stars"><polyline class="shadow" points="690.00,54.53 691.03,139.03"/><polyline points="690.00,54.53 691.03,139.03"/><circle cx="691.03" cy="139.03" r="5.9"/></g><g data-mark="arena"><polyline class="shadow" points="474.00,75.38 617.43,156.88"/><polyline points="474.00,75.38 617.43,156.88"/><circle cx="617.43" cy="156.88" r="5.9"/></g><g data-mark="pitch"><polyline class="shadow" points="867.00,212.50 803.55,139.38"/><polyline points="867.00,212.50 803.55,139.38"/><circle cx="803.55" cy="139.38" r="5.9"/></g></svg>
+    <button type="button" class="pin" style="left:9.6%;top:38.9%" data-index="1" data-key="gate" aria-label="从立德门开始播放，00:07.5">立德门</button><button type="button" class="pin" style="left:21.3%;top:61.7%" data-index="2" data-key="time" aria-label="从时光广场开始播放，00:12.5">时光广场</button><button type="button" class="pin" style="left:44.6%;top:67.8%" data-index="3" data-key="square" aria-label="从天人广场开始播放，00:17.5">天人广场</button><button type="button" class="pin" style="left:31.4%;top:34.3%" data-index="4" data-key="library" aria-label="从汇典楼开始播放，00:22.5">汇典楼</button><button type="button" class="pin" style="left:16.7%;top:84.5%" data-index="5" data-key="lake" aria-label="从文山湖开始播放，00:27.5">文山湖</button><button type="button" class="pin" style="left:74.4%;top:90.7%" data-index="7" data-key="bridge" aria-label="从召南天桥开始播放，00:40">召南天桥</button><button type="button" class="pin" style="left:30.8%;top:20.6%" data-index="8" data-key="science" aria-label="从汇星楼开始播放，00:45">汇星楼</button><button type="button" class="pin" style="left:55.2%;top:36.4%" data-index="9" data-key="dorm" aria-label="从荔苑一号开始播放，00:50">荔苑一号</button><button type="button" class="pin" style="left:60.5%;top:49.9%" data-index="10" data-key="ziwei" aria-label="从紫薇斋开始播放，00:55">紫薇斋</button><button type="button" class="pin" style="left:84.0%;top:45.8%" data-index="11" data-key="parcel" aria-label="从菜鸟驿站开始播放，01:00">菜鸟驿站</button><button type="button" class="pin" style="left:69.0%;top:6.8%" data-index="12" data-key="stars" aria-label="从仰望星空开始播放，01:07.5">仰望星空</button><button type="button" class="pin" style="left:47.4%;top:9.4%" data-index="13" data-key="arena" aria-label="从元平体育馆开始播放，01:12.5">元平体育馆</button><button type="button" class="pin" style="left:86.7%;top:26.5%" data-index="15" data-key="pitch" aria-label="从田径运动场开始播放，01:22.5">田径运动场</button>
+    <span class="map-note"><svg aria-hidden="true"><use href="#i-pin"/></svg>点地名跳转</span>
+    <div class="compass" aria-label="上方为北">N<svg viewBox="0 0 14 22" aria-hidden="true"><path d="M7 0 13 21 7 17 1 21Z" fill="#24443d"/><path d="M7 0 7 17 1 21Z" fill="#b72a4a"/></svg></div>
+   </figure>
+   <div class="blurb" aria-live="polite" aria-atomic="true">
+    <div class="info-top"><h2 id="name">俯瞰粤海</h2><time id="stamp">00:00</time></div>
+    <p id="caption">从空中认一认文山湖和跑道，再降到校门前，沿着棕榈树往里走。</p>
+   </div>
+  </div>
+ </section>
+ <section aria-labelledby="railt">
+  <div class="rail-top">
+   <div class="row"><h2 id="railt">游览分镜</h2><span id="counter">01 / 17</span></div>
+   <div class="rail-actions">
+    <button type="button" id="expand" aria-expanded="false" aria-controls="chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>全部展开</span></button>
+    <button type="button" class="scroll" id="earlier" aria-controls="chapters" aria-label="上一组分镜"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button type="button" class="scroll" id="later" aria-controls="chapters" aria-label="下一组分镜"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+   </div>
+  </div>
+  <div id="chapters" class="chapters"><button type="button" class="scene" data-index="0" aria-label="播放俯瞰粤海，00:00">
+   <span class="thumb"><img src="images/90.jpg" width="480" height="270" alt=""><span class="time">00:00</span></span>
+   <span class="scenename"><span>01</span>俯瞰粤海</span>
+   </button>
+<button type="button" class="scene" data-index="1" aria-label="播放立德门，00:07.5">
+   <span class="thumb"><img src="images/240.jpg" width="480" height="270" alt=""><span class="time">00:07.5</span></span>
+   <span class="scenename"><span>02</span>立德门</span>
+   </button>
+<button type="button" class="scene" data-index="2" aria-label="播放时光广场，00:12.5">
+   <span class="thumb"><img src="images/360.jpg" width="480" height="270" alt=""><span class="time">00:12.5</span></span>
+   <span class="scenename"><span>03</span>时光广场</span>
+   </button>
+<button type="button" class="scene" data-index="3" aria-label="播放天人广场，00:17.5">
+   <span class="thumb"><img src="images/480.jpg" width="480" height="270" alt=""><span class="time">00:17.5</span></span>
+   <span class="scenename"><span>04</span>天人广场</span>
+   </button>
+<button type="button" class="scene" data-index="4" aria-label="播放汇典楼，00:22.5">
+   <span class="thumb"><img src="images/600.jpg" width="480" height="270" alt=""><span class="time">00:22.5</span></span>
+   <span class="scenename"><span>05</span>汇典楼</span>
+   </button>
+<button type="button" class="scene" data-index="5" aria-label="播放文山湖，00:27.5">
+   <span class="thumb"><img src="images/720.jpg" width="480" height="270" alt=""><span class="time">00:27.5</span></span>
+   <span class="scenename"><span>06</span>文山湖</span>
+   </button>
+<button type="button" class="scene" data-index="6" aria-label="播放湖畔黑天鹅，00:32.5">
+   <span class="thumb"><img src="images/870.jpg" width="480" height="270" alt=""><span class="time">00:32.5</span></span>
+   <span class="scenename"><span>07</span>湖畔黑天鹅</span>
+   </button>
+<button type="button" class="scene" data-index="7" aria-label="播放召南天桥，00:40">
+   <span class="thumb"><img src="images/1020.jpg" width="480" height="270" alt=""><span class="time">00:40</span></span>
+   <span class="scenename"><span>08</span>召南天桥</span>
+   </button>
+<button type="button" class="scene" data-index="8" aria-label="播放汇星楼，00:45">
+   <span class="thumb"><img src="images/1140.jpg" width="480" height="270" alt=""><span class="time">00:45</span></span>
+   <span class="scenename"><span>09</span>汇星楼</span>
+   </button>
+<button type="button" class="scene" data-index="9" aria-label="播放荔苑一号，00:50">
+   <span class="thumb"><img src="images/1260.jpg" width="480" height="270" alt=""><span class="time">00:50</span></span>
+   <span class="scenename"><span>10</span>荔苑一号</span>
+   </button>
+<button type="button" class="scene" data-index="10" aria-label="播放紫薇斋，00:55">
+   <span class="thumb"><img src="images/1380.jpg" width="480" height="270" alt=""><span class="time">00:55</span></span>
+   <span class="scenename"><span>11</span>紫薇斋</span>
+   </button>
+<button type="button" class="scene" data-index="11" aria-label="播放菜鸟驿站，01:00">
+   <span class="thumb"><img src="images/1530.jpg" width="480" height="270" alt=""><span class="time">01:00</span></span>
+   <span class="scenename"><span>12</span>菜鸟驿站</span>
+   </button>
+<button type="button" class="scene" data-index="12" aria-label="播放仰望星空，01:07.5">
+   <span class="thumb"><img src="images/1680.jpg" width="480" height="270" alt=""><span class="time">01:07.5</span></span>
+   <span class="scenename"><span>13</span>仰望星空</span>
+   </button>
+<button type="button" class="scene" data-index="13" aria-label="播放元平体育馆，01:12.5">
+   <span class="thumb"><img src="images/1800.jpg" width="480" height="270" alt=""><span class="time">01:12.5</span></span>
+   <span class="scenename"><span>14</span>元平体育馆</span>
+   </button>
+<button type="button" class="scene" data-index="14" aria-label="播放跑道跟拍，01:17.5">
+   <span class="thumb"><img src="images/1920.jpg" width="480" height="270" alt=""><span class="time">01:17.5</span></span>
+   <span class="scenename"><span>15</span>跑道跟拍</span>
+   </button>
+<button type="button" class="scene" data-index="15" aria-label="播放田径运动场，01:22.5">
+   <span class="thumb"><img src="images/2040.jpg" width="480" height="270" alt=""><span class="time">01:22.5</span></span>
+   <span class="scenename"><span>16</span>田径运动场</span>
+   </button>
+<button type="button" class="scene" data-index="16" aria-label="播放回望荔园，01:27.5">
+   <span class="thumb"><img src="images/2190.jpg" width="480" height="270" alt=""><span class="time">01:27.5</span></span>
+   <span class="scenename"><span>17</span>回望荔园</span>
+   </button></div>
+ </section>
+</main>
+<footer>
+ <div class="end">
+  <div class="line" style="flex-wrap:wrap">
+   <!--author--><span style="font-weight:600;color:#173e37">作者　小红书 Lin的升级实验室</span><a href="https://github.com/Mohuuu/szu-yuehai-tour" target="_blank" rel="noopener noreferrer" style="color:#912440;font-weight:600;text-decoration:underline;text-underline-offset:4px">GitHub 源码</a><!--/author--><button id="creditLink" aria-expanded="false" aria-controls="credits" type="button"><span>关于作品</span></button>
+   <span>Blender 三维微缩校园</span>
+   <span>普通话为合成语音</span>
+  </div>
+  <small><span>模型示意 · 仅供游览</span> <em> &nbsp; / &nbsp; </em><span>地图数据 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></span></small>
+ </div>
+ <section id="credits" hidden aria-label="作品说明与资料">
+  <div>
+   <h3>关于这段漫游</h3>
+   <p>从立德门出发，沿着棕榈树走进荔园。在文山湖边停一会儿，回紫薇斋取快递，再去运动场跑两步。这段 95 秒的短片用 Blender 搭建和拍摄，结合空中俯瞰与接近步行视线的镜头。</p>
+   <p>点选地图或分镜可以直接跳转。普通话导览默认开启，关闭后只听轻音乐与环境声。点击“字”可单独显示导览词。“分享游览”可生成全片链接，也可以从当前地点开始分享。</p>
+   <h3>造型与取材</h3>
+   <p>以 <a href="https://www.szu.edu.cn/info/1007/1221.htm">校园地图</a>、<a href="https://www.szu.edu.cn/xxgk/xyfg/yhxq.htm">深大校园风光</a>和 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 数据</a>为基础，重点刻画沿途外景。建筑高度、立面、驿站门头与货架、绿化及城市场景均有估算和简化。图上标的是模型中的镜头位置，实际通行请以校方指引为准。</p>
+   <p>生活区参考了<a href="https://ep.ycwb.com/epaper/ywdf/html/2019-09/10/content_36385_184614.htm">新宿舍报道</a>和<a href="https://shendabbs.com/forum.php?mod=viewthread&amp;tid=1584">宿舍照片</a>。宿舍和站点沿用<a href="https://baowei.szu.edu.cn/info/1003/1872.htm">深大保卫部的“紫薇斋”写法</a>。</p>
+   <p>其余场景参考了<a href="https://www.gooood.cn/shenzhen-university-campus-environment-enhancement.htm">广场景观</a>、<a href="https://www.lib.szu.edu.cn/services/hours">图书馆</a>、<a href="https://en.szu.edu.cn/info/1013/1402.htm">校园黑天鹅</a>、<a href="https://www.szu.edu.cn/info/1161/11758.htm">召南天桥</a>、<a href="https://baowei.szu.edu.cn/info/1003/1381.htm">汇星楼</a>、<a href="https://archives.szu.edu.cn/info/1017/1146.htm">校园雕塑</a>与<a href="https://pes.szu.edu.cn/info/1011/1022.htm">体育场馆</a>资料。</p>
+   <h3>配乐与声音</h3>
+   <p>为这段游览编写了 38 小节的器乐曲，采用 <a href="https://versilian-studios.com/vcsl/">VCSL</a> 的 CC0 乐器采样。鸟声、水声、车铃和脚步声按镜头合成。可选普通话导览使用 <a href="https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh">Kokoro 中文语音模型</a>生成。在线播放使用 <a href="lib/HLS-LICENSE.txt">HLS.js</a>，依照 <a href="lib/Apache-2.0.txt">Apache 2.0</a> 许可分发。分享码使用 <a href="lib/QR-LICENSE.txt">QR Code Generator</a> 在浏览器中生成。</p>
+  </div>
+  <div>
+   <h3>游览时间表</h3>
+   <p>17 个镜头　·　1 分 35 秒</p>
+   <table><thead><tr><th>序</th><th>镜头</th><th>起点</th><th>时长</th></tr></thead><tbody><tr><td>01</td><td>俯瞰粤海</td><td>00:00</td><td>7.5 秒</td></tr>
+<tr><td>02</td><td>立德门</td><td>00:07.5</td><td>5 秒</td></tr>
+<tr><td>03</td><td>时光广场</td><td>00:12.5</td><td>5 秒</td></tr>
+<tr><td>04</td><td>天人广场</td><td>00:17.5</td><td>5 秒</td></tr>
+<tr><td>05</td><td>汇典楼</td><td>00:22.5</td><td>5 秒</td></tr>
+<tr><td>06</td><td>文山湖</td><td>00:27.5</td><td>5 秒</td></tr>
+<tr><td>07</td><td>湖畔黑天鹅</td><td>00:32.5</td><td>7.5 秒</td></tr>
+<tr><td>08</td><td>召南天桥</td><td>00:40</td><td>5 秒</td></tr>
+<tr><td>09</td><td>汇星楼</td><td>00:45</td><td>5 秒</td></tr>
+<tr><td>10</td><td>荔苑一号</td><td>00:50</td><td>5 秒</td></tr>
+<tr><td>11</td><td>紫薇斋</td><td>00:55</td><td>5 秒</td></tr>
+<tr><td>12</td><td>菜鸟驿站</td><td>01:00</td><td>7.5 秒</td></tr>
+<tr><td>13</td><td>仰望星空</td><td>01:07.5</td><td>5 秒</td></tr>
+<tr><td>14</td><td>元平体育馆</td><td>01:12.5</td><td>5 秒</td></tr>
+<tr><td>15</td><td>跑道跟拍</td><td>01:17.5</td><td>5 秒</td></tr>
+<tr><td>16</td><td>田径运动场</td><td>01:22.5</td><td>5 秒</td></tr>
+<tr><td>17</td><td>回望荔园</td><td>01:27.5</td><td>7.5 秒</td></tr></tbody></table>
+  </div>
+ </section>
+</footer>
+</div>
+<dialog id="sheet" aria-labelledby="sharetitle">
+ <div class="modalhead">
+  <h2 id="sharetitle">分享游览</h2>
+  <button type="button" id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ </div>
+ <p id="shareIntro">扫码看完整的校园漫游</p>
+ <img id="qr" width="205" height="205" hidden alt="扫码打开荔园晴日">
+ <label id="partial"><input type="checkbox" id="fromHere"><span>从当前地点开始</span></label>
+ <input id="shareLink" type="text" readonly aria-label="可分享的游览链接">
+ <button type="button" id="copy">复制链接</button>
+ <p role="status" id="copied" aria-live="polite"></p>
+</dialog>
+<noscript><p class="warning">请启用浏览器的 JavaScript 播放影片，也可查看四景海报。</p></noscript>
+
+</body></html>
